@@ -1,0 +1,96 @@
+import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+
+export default function SkinVaultShop() {
+  const [cart, setCart] = useState([])
+  const [coupon, setCoupon] = useState('')
+
+  const products = [
+    { id:1, name:'سيروم ترطيب', price:900, desc:'ترطيب عميق للبشرة' },
+    { id:2, name:'غسول بشرة', price:650, desc:'تنظيف لطيف للبشرة الحساسة' },
+    { id:3, name:'كريم مرطب', price:800, desc:'نعومة وإشراق يومي' },
+  ]
+
+  const addToCart = (product) => {
+    setCart([...cart, product])
+  }
+
+  const total = cart.reduce((s,p)=>s+p.price,0)
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+
+      {/* Top Bar */}
+      <div className="bg-black text-yellow-400 text-center py-2 text-sm tracking-widest">
+        توريد مباشر من روسيا – منتجات أصلية 100%
+      </div>
+
+      {/* Header */}
+      <header className="flex justify-between items-center p-6 border-b border-yellow-500/30">
+        <h1 className="font-extrabold text-2xl text-yellow-400">SkinVault 🔐</h1>
+        <p className="text-lg">🛒 {cart.length}</p>
+      </header>
+
+      {/* Slider */}
+      <section className="p-10">
+        <motion.div 
+          animate={{x:[0,20,0]}}
+          transition={{repeat:Infinity, duration:6}}
+          className="h-48 bg-gradient-to-r from-yellow-500/30 to-slate-700 rounded-3xl flex items-center justify-center text-xl">
+          عروض حصرية هذا الأسبوع ✨
+        </motion.div>
+      </section>
+
+      {/* Products */}
+      <section className="grid md:grid-cols-3 gap-10 px-10 pb-20">
+        {products.map(p => (
+          <motion.div whileHover={{scale:1.05}} key={p.id}>
+            <Card className="rounded-3xl bg-slate-900 border border-yellow-500/30 shadow-2xl">
+              <CardContent className="p-6">
+                <div className="h-40 bg-gradient-to-br from-yellow-200/30 to-slate-700 rounded-2xl mb-4"></div>
+                <span className="text-xs text-yellow-400">ORIGINAL ✔</span>
+                <h3 className="font-bold text-xl mt-2">{p.name}</h3>
+                <p className="text-slate-300">{p.desc}</p>
+                <p className="text-yellow-400 text-lg mt-1">{p.price} جنيه</p>
+                <Button onClick={()=>addToCart(p)} className="w-full mt-4 bg-yellow-500 text-black hover:bg-yellow-600 rounded-full">
+                  أضف للسلة
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* Reviews */}
+      <section className="px-10 pb-16">
+        <h2 className="text-yellow-400 text-2xl mb-4">آراء العملاء ⭐⭐⭐⭐⭐</h2>
+        <div className="bg-black/40 p-6 rounded-2xl">"أفضل جودة اشتريتها" – سارة</div>
+      </section>
+
+      {/* Checkout */}
+      <section className="bg-black/40 p-12 mx-10 mb-20 rounded-3xl">
+        <h2 className="font-bold text-2xl mb-6 text-yellow-400">إتمام الطلب</h2>
+        <input placeholder="الاسم" className="bg-slate-800 p-3 w-full mb-3 rounded-xl" />
+        <input placeholder="رقم الهاتف" className="bg-slate-800 p-3 w-full mb-3 rounded-xl" />
+        <input placeholder="العنوان" className="bg-slate-800 p-3 w-full mb-3 rounded-xl" />
+
+        <input placeholder="كود الخصم" value={coupon} onChange={e=>setCoupon(e.target.value)} className="bg-slate-800 p-3 w-full mb-3 rounded-xl" />
+
+        <p className="mb-4">الإجمالي: {total} جنيه</p>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <Button className="bg-yellow-500 text-black hover:bg-yellow-600">دفع عند الاستلام</Button>
+          <Button className="bg-green-500 text-black hover:bg-green-600">دفع إلكتروني</Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 border-t border-yellow-500/20">
+        <p className="text-yellow-400">© SkinVault – Luxury Beauty Store</p>
+      </footer>
+
+    </div>
+  )
+}
